@@ -230,3 +230,10 @@ h5{
   font-weight: bold;
   font-size: 15px;
 }
+
+/* Map fills its column and matches the height of the left panel */
+#map { width: 100%; height: 70vh; min-height: 420px; }
+@media (min-width: 992px) {
+  .main { display: flex; }
+  #map { height: auto; min-height: 845px; flex: 1; }
+}
