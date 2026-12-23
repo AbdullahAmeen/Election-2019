@@ -237,3 +237,6 @@ h5{
   .main { display: flex; }
   #map { height: auto; min-height: 845px; flex: 1; }
 }
+
+/* Pie chart fits the side panel */
+.piechart .container1, .piechart .chart-wrapper { width: 100%; max-width: 320px; margin: 0 auto; }
