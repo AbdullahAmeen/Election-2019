@@ -1,70 +1,176 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-    <title>Afghan Presidential Election - 2019 <img src="images/Afghan-Election.PNG" alt=""></title>
-    <link rel="stylesheet" href="css/leaflet.css">
-    <link rel="stylesheet" href="css/bootstrap.min.css">
-    <link rel="stylesheet" href="css/style.css">
-    <script type="text/javascript" src="js/Chart.min.js"></script>
-
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Afghanistan's 2019 presidential election, province by province</title>
+  <meta name="description" content="Interactive map of Afghanistan's 2019 presidential election: how all 34 provinces voted for Ashraf Ghani, Abdullah Abdullah and the other candidates.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='17' height='32' fill='%23008a7c'/%3E%3Crect x='19' width='13' height='32' fill='%23c08410'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/leaflet.css">
+  <link rel="stylesheet" href="css/election.css">
+  <script>
+    try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
 </head>
 <body>
-    <div class="container">
-        <div class="row">
-            
-            <div class="col-lg-3 metadata">
-                <h5 class="metadataColumn"><b>Afghan Presidential Election-2019</b></h5>
-                <p>
-                    According to the <a href="https://www.iec.org.af/en/" class="electionwebsite">
-                    Independent Election Commission Of Afghanistan</a>, there were 18 presidential candiates in the 2019 election.
-                    <br> More details about the candiates <a href="https://en.wikipedia.org/wiki/2019_Afghan_presidential_election#cite_note-22" target="_blank" class="clickhere"> <span>here.</span></a>
-                    <br>
-                    <h6 style="font-size: 17px; text-align: center;">Election Results</h6>
-                    The Independent Election Commission (IEC) announced on Tuesday September 28 2019 that <a href="https://en.wikipedia.org/wiki/Ashraf_Ghani" class="candidatebio" target="_blank">Dr. Ashraf Ghani</a> garnered 50.64% of the vote ,
-                    beating Chief Executive <a href="https://en.wikipedia.org/wiki/Abdullah_Abdullah" class="candidatebio" target="_blank">Dr. Abdullah Abdullah</a> , who secured 39.52% of votes. <br> 
-                    <span class="provincialResult">Click on a map area for Provincial Results.</span> 
-                </p>
-                <div>
-                    <img src="images/Afghan-Election.PNG" alt="Something here" height="0" width="0">
-                    <img src="images/Ghani.png" alt="Ghani" class="candiatephoto"> &nbsp; <span>50.64%</span> <span class="checkmark">&#x2714;</span>
-                    <p></p>
-                    <img src="images/Abdullah.png" alt="Abdullah" class="candiatephoto2" > &nbsp; <span>39.52%</span>
-                </div><p></p>
-                <div class="piechart">
-                    <h6 style="font-size: 17px;">Total Valid Votes: 1,824,391</h6>
-                    <div class="container1 d-flex flex-column justify-content-center align-items-center">
-                        <div class="chart-wrapper">
-                          <canvas id="myChart"></canvas>
-                        </div>
-                    </div><p></p>
-                    <div style="text-align: left; font-size: 12px;">
-                    <small><b>Data Source:</b> <a href="https://afghanistanelectiondata.org/elections/2019-presidential/results" style="text-decoration: none;" target="_blank">Afghanistan Election Data</a></small>
-                    </div>
-                </div>
-            </div>
 
-            <div class="col-lg-9 main" style="border:1px solid #e76d08; padding: 0;">
-                <div id="map"></div>
-            </div>
-            
-        </div><br>
+<header class="hero">
+  <div class="wrap">
+  <div class="hero-top">
+    <p class="dari" lang="fa" dir="rtl">انتخابات ریاست جمهوری افغانستان، ۱۳۹۸</p>
+    <button id="theme" class="ghost" type="button">Dark mode</button>
+  </div>
+  <h1>Afghanistan’s 2019 presidential election</h1>
+  <p class="lede">Ashraf Ghani finished 202,751 votes ahead of Abdullah Abdullah, but only <strong>11,618 votes</strong> past the halfway line he needed to avoid a runoff.</p>
+
+  <div class="result">
+    <div class="cand g">
+      <img src="images/ghani.webp" width="96" height="96" alt="Portrait of Ashraf Ghani">
+      <div>
+        <h2>Ashraf Ghani</h2>
+        <p class="big">50.64%</p>
+        <p class="sub">923,592 votes, elected</p>
+      </div>
+    </div>
+    <div class="cand a">
+      <img src="images/abdullah.webp" width="96" height="96" alt="Portrait of Abdullah Abdullah">
+      <div>
+        <h2>Abdullah Abdullah</h2>
+        <p class="big">39.52%</p>
+        <p class="sub">720,841 votes</p>
+      </div>
+    </div>
+    <div class="nation" role="img" aria-label="Ghani 50.64 percent, other candidates 9.84 percent, Abdullah 39.52 percent. The line marks 50 percent.">
+      <span class="seg sg" style="flex:50.64"></span><span class="seg so" style="flex:9.84"></span><span class="seg sa" style="flex:39.52"></span>
+      <i class="half"></i>
+    </div>
+    <p class="half-label">50% needed to win outright</p>
+    <p class="other-label"><i class="key so"></i>12 other candidates, 9.84%</p>
+  </div>
+
+  <dl class="facts">
+    <div><dt>Valid votes</dt><dd>1,823,948</dd></div>
+    <div><dt>Share of 9.67 million registered voters</dt><dd>18.9%</dd></div>
+    <div><dt>Provinces led by Abdullah</dt><dd>18 of 34</dd></div>
+    <div><dt>Wait for the final result</dt><dd>143 days</dd></div>
+  </dl>
+  </div>
+</header>
+
+<main>
+  <section class="wrap" id="explore" aria-labelledby="map-h">
+    <h2 id="map-h">How each province voted</h2>
+    <div class="controls">
+      <div class="modes" role="group" aria-label="What the map shows">
+        <button type="button" data-mode="lead" aria-pressed="true">Who led</button>
+        <button type="button" data-mode="bubbles" aria-pressed="false">Sized by votes</button>
+        <button type="button" data-mode="votes" aria-pressed="false">Votes cast</button>
+        <button type="button" data-mode="ghani" aria-pressed="false">Ghani share</button>
+        <button type="button" data-mode="abdullah" aria-pressed="false">Abdullah share</button>
+      </div>
+      <label class="pick">Find a province
+        <select id="pick"><option value="">All Afghanistan</option></select>
+      </label>
     </div>
 
+    <div class="explorer">
+      <div class="map-card">
+        <div id="map" aria-label="Map of Afghanistan's provinces"></div>
+        <div id="legend" class="legend"></div>
+        <button id="lang" class="ghost" type="button" lang="fa" aria-label="Show province names in Dari">دری</button>
+      </div>
+      <aside id="panel" class="panel" aria-live="polite"></aside>
+    </div>
+  </section>
 
+  <section class="wrap" aria-labelledby="find-h">
+    <h2 id="find-h">What the map shows</h2>
+    <div class="findings">
+      <article>
+        <h3>Nangarhar made the difference</h3>
+        <p>One province gave Ghani 188,520 votes, a fifth of his national total. Take Nangarhar out and his share falls to 45.4%, which would have meant a runoff.</p>
+        <button type="button" class="link" data-mode="bubbles" data-go="Nangarhar">Show Nangarhar</button>
+      </article>
+      <article>
+        <h3>More provinces, fewer votes</h3>
+        <p>Abdullah led in 18 provinces and Ghani in 16. But Ghani won 85% or more in nine of his, while Abdullah reached that level only in Wardak.</p>
+        <button type="button" class="link" data-mode="lead" data-go="Wardak">Show Wardak</button>
+      </article>
+      <article>
+        <h3>The capital was split</h3>
+        <p>Kabul cast 349,082 votes, 19% of the national total. Ghani led there by about seven points, without reaching half.</p>
+        <button type="button" class="link" data-mode="lead" data-go="Kabul">Show Kabul</button>
+      </article>
+      <article>
+        <h3>Large areas, few votes</h3>
+        <p>Farah, Uruzgan, Zabul, Badghis and Nimroz cover about a fifth of the country but cast under 2% of the votes, fewer than Khost alone.</p>
+        <button type="button" class="link" data-mode="votes" data-go="Farah">Show Farah</button>
+      </article>
+    </div>
+  </section>
 
+  <section class="wrap" aria-labelledby="rank-h">
+    <h2 id="rank-h">All 34 provinces compared</h2>
+    <div class="controls">
+      <label class="pick">Sort by
+        <select id="sort">
+          <option value="lead">Ghani’s lead over Abdullah</option>
+          <option value="votes">Votes cast</option>
+          <option value="others">Other candidates’ share</option>
+          <option value="name">Name</option>
+        </select>
+      </label>
+      <label class="pick">Region
+        <select id="region"><option value="">All regions</option></select>
+      </label>
+      <button id="view" class="ghost" type="button" aria-pressed="false">Show vote counts</button>
+    </div>
+    <p class="keys"><span><i class="key sg"></i>Ghani</span><span><i class="key so"></i>Others</span><span><i class="key sa"></i>Abdullah</span></p>
+    <div id="rank"></div>
+  </section>
 
-    <script type="text/javascript" src="js/leaflet.js"></script>
-    <script type="text/javascript" src="js/leaflet.label.js"></script>
-    <script type="text/javascript" src="js/leaflet.ajax.min.js"></script>
-    <script type="text/javascript" src="js/jquery-3.5.1.min.js"></script>
-    <script type="text/javascript" src="js/bootstrap.min.js"></script>
-    <script type="text/javascript" src="js/main.js"></script>
-    <script type="text/javascript" src="js/zoom.js"></script>
-    <script type="text/javascript" src="js/chartt.js"></script>
+  <section class="wrap two">
+    <div aria-labelledby="time-h">
+      <h2 id="time-h">A disputed year</h2>
+      <ol class="time">
+        <li><time datetime="2019-04-20">20 April 2019</time><p>Original voting date. The election is postponed twice.</p></li>
+        <li><time datetime="2019-09-28">28 September 2019</time><p>Voting day.</p></li>
+        <li><time datetime="2019-12-22">22 December 2019</time><p>Preliminary results put Ghani just above 50%. Around 300,000 votes are in dispute.</p></li>
+        <li><time datetime="2020-02-18">18 February 2020</time><p>The election commission declares Ghani the winner. Abdullah rejects the result.</p></li>
+        <li><time datetime="2020-03-09">9 March 2020</time><p>Both men hold inauguration ceremonies.</p></li>
+        <li><time datetime="2020-05-17">17 May 2020</time><p>They sign a power-sharing deal. Ghani stays president and Abdullah leads the High Council for National Reconciliation.</p></li>
+        <li><time datetime="2021-08-15">15 August 2021</time><p>The Taliban take Kabul and Ghani leaves the country.</p></li>
+      </ol>
+    </div>
+    <div aria-labelledby="field-h">
+      <h2 id="field-h">The rest of the field</h2>
+      <p class="note">Final votes for the 12 other candidates on the results list.</p>
+      <div id="field"></div>
+    </div>
+  </section>
+</main>
 
+<footer>
+  <div class="wrap foot">
+    <div>
+      <h2>About the numbers</h2>
+      <p>All figures are the final results announced on 18 February 2020 by Afghanistan’s Independent Election Commission.</p>
+      <p>Percentages are shares of valid votes. Province outlines are simplified, and are not a statement on any boundary.</p>
+    </div>
+    <div>
+      <h2>Sources</h2>
+      <ul>
+        <li>Independent Election Commission final results, as listed by <a href="https://en.wikipedia.org/wiki/2019_Afghan_presidential_election">Wikipedia</a> by province and candidate</li>
+        <li><a href="https://www.ecoi.net/en/document/2026517.html">Afghanistan Analysts Network: final results</a></li>
+        <li><a href="https://www.ecoi.net/en/document/2038187.html">Afghanistan Analysts Network: review of the election</a></li>
+      </ul>
+      <p>Map and design by <a href="https://www.linkedin.com/in/AbdullahAmeen/">Abdullah Ameen</a></p>
+    </div>
+  </div>
+</footer>
 
-
+<script src="js/leaflet.js"></script>
+<script src="data/provinces.js"></script>
+<script src="js/election.js"></script>
 </body>
 </html>
